@@ -1,6 +1,6 @@
 # 运行环境
 
-使用 Linux、Python 3.12 和支持 CUDA 12.8 的 NVIDIA GPU。六组正式训练每组使用一张 48 GB GPU，记录的 PyTorch 峰值显存约为 25 GiB。推理使用 batch 1。
+使用 Linux、Python 3.12 和支持 CUDA 12.8 的 NVIDIA GPU。六组正式训练每组使用一张 48 GB GPU，记录的 PyTorch 峰值显存约为 25 GiB。
 
 ## 安装 Python 依赖
 
@@ -22,8 +22,7 @@ runtime-assets/
   pager_repository/
   vendor/detr_reference/
   native_ops/pager_native_ops.so
-  fcos_inference/fcos_epoch10_model.pth
-  weights/                                  # 仅训练
+  weights/
 ```
 
 | 资源 | 用途 |
@@ -32,8 +31,7 @@ runtime-assets/
 | `vendor/detr_reference/` | 查询式检测头使用的 Deformable DETR 实现。FCOS 不调用该源码。 |
 | `native_ops/pager_native_ops.so` | 球面评估及训练所需的旋转框算子，也包含查询式检测头使用的可变形注意力算子 |
 | `SPHERICAL_IOU_LIB` | 环境变量，指向包含 `sph2pob_efficient.py` 的 Sph2Pob 实现目录 |
-| `fcos_inference/` | FCOS 完整推理权重，包含骨干、相机编码器、特征适配器和检测头 |
-| `weights/` | 训练时所用的共享初始化及校验文件。FCOS 推理可跳过此项。 |
+| `weights/` | 训练时所用的共享初始化及校验文件。 |
 
 编译扩展需与 Linux 平台、PyTorch 版本、CUDA 版本和 GPU 架构兼容。安装 Python 包后仍需准备上表所列的外部资源。
 
@@ -46,4 +44,4 @@ runtime-assets/
 
 ## 数据和运行检查
 
-按 [README](README.md) 设置 `DATASET` 为包含 `annotations/` 与 `images/` 的 360Indoor 根目录。该路径独立于 `runtime-assets/`。配置 `SPHERICAL_IOU_LIB` 后，先执行 `prepare` 检查运行依赖，再按所需用途执行 FCOS 推理或训练预检。
+按 [README](README.md) 设置 `DATASET` 为包含 `annotations/` 与 `images/` 的 360Indoor 根目录。该路径独立于 `runtime-assets/`。配置 `SPHERICAL_IOU_LIB` 后，先执行 `prepare` 检查运行依赖，再执行训练预检。
