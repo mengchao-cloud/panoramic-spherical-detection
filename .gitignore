@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pth
+*.pt
+*.safetensors
+*.so
+*.log
+progress_records/
+experiments/
+weights/

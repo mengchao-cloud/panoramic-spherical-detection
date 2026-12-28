@@ -1,0 +1,3 @@
+from argparse import Namespace
+def arguments():
+    return Namespace(lr=2e-4,lr_backbone=2e-5,lr_linear_proj_mult=.1,weight_decay=1e-4,epochs=50,lr_drop=40,clip_max_norm=.1,backbone='resnet50',dilation=False,position_embedding='sine',position_embedding_scale=6.283185307179586,num_feature_levels=4,enc_layers=6,dec_layers=6,dim_feedforward=1024,hidden_dim=256,dropout=.1,nheads=8,num_queries=300,dec_n_points=4,enc_n_points=4,masks=False,aux_loss=True,with_box_refine=False,two_stage=False,num_classes=37,set_cost_class=2.,set_cost_bbox=5.,set_cost_giou=2.,cls_loss_coef=2.,bbox_loss_coef=5.,giou_loss_coef=2.,focal_alpha=.25,pretrained_backbone=False)
