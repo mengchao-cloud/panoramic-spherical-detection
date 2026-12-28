@@ -35,9 +35,15 @@ runtime-assets/
 | `fcos_inference/` | FCOS 完整推理权重，包含骨干、相机编码器、特征适配器和检测头 |
 | `weights/` | 训练时所用的共享初始化及校验文件。FCOS 推理可跳过此项。 |
 
-编译扩展需与 Linux 平台、PyTorch 版本、CUDA 版本和 GPU 架构兼容。安装 Python 包后仍需准备上表所列的外部资源。公开获取入口和对应版本快照待发布。
+编译扩展需与 Linux 平台、PyTorch 版本、CUDA 版本和 GPU 架构兼容。安装 Python 包后仍需准备上表所列的外部资源。
+
+### 球面 IoU 与旋转框算子来源
+
+- **球面框几何与 IoU 方法**见 [Sph2Pob 官方代码](https://github.com/AntXinyuan/sph2pob) 和 [IJCAI 2023 论文](https://www.ijcai.org/proceedings/2023/137)。FCOS 在球面 NMS 和验证评估中使用该几何变换。
+- **平面旋转框 IoU 算子**参考 [MMCV 的 box_iou_rotated](https://mmcv.readthedocs.io/en/latest/api/generated/mmcv.ops.box_iou_rotated.html)。本仓库入口使用适配的 native_ops 扩展。直接安装上游 MMCV 不会生成该扩展。
+
+上游链接提供算法和算子来源。与本仓库接口完全匹配的几何模块版本及 native_ops 构建说明待补。
 
 ## 数据和运行检查
 
 按 [README](README.md) 设置 `DATASET` 为包含 `annotations/` 与 `images/` 的 360Indoor 根目录。该路径独立于 `runtime-assets/`。配置 `SPHERICAL_IOU_LIB` 后，先执行 `prepare` 检查运行依赖，再按所需用途执行 FCOS 推理或训练预检。
-

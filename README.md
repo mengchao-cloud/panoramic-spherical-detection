@@ -4,7 +4,7 @@
 
 ## 环境
 
-安装命令、固定依赖版本和运行资源目录见 [环境配置](ENVIRONMENT.md)。
+安装命令、依赖版本和运行资源目录见 [环境配置](ENVIRONMENT.md)。球面 IoU 的算法与参考实现见 [Sph2Pob 官方仓库](https://github.com/AntXinyuan/sph2pob)。
 
 使用 Linux 和支持 CUDA 的 NVIDIA GPU。实验环境为 Python 3.12、PyTorch 2.11.0+cu128 和 TorchVision 0.26.0+cu128。正式训练每组使用一张 48 GB GPU。请将 `CUDA_VISIBLE_DEVICES` 改成分配给你的 GPU。
 
